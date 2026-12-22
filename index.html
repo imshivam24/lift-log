@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lift log</title>
+<meta name="theme-color" content="#0b0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lift log">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><b>Lift log</b></div>
+  <nav class="tabs scroll" id="tabs">
+    <a href="#library" data-v="library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Library</a>
+    <a href="#workout" data-v="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Workout <span class="live" id="liveDot" hidden></span></a>
+    <a href="#routines" data-v="routines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Routines</a>
+    <a href="#history" data-v="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</a>
+    <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg>Progress</a>
+    <a href="#settings" data-v="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</a>
+  </nav>
+</header>
+
+<main>
+  <!-- LIBRARY -->
+  <section class="view" id="v-library">
+    <div class="head">
+      <h1>Exercise library</h1>
+      <p class="sub" id="libStats"></p>
+    </div>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search by name, alias, muscle or equipment" autocomplete="off">
+      <button class="btn" id="filtBtn" type="button">Filters <span id="filtCount"></span></button>
+      <select id="sort" aria-label="Sort">
+        <option value="featured">Featured</option>
+        <option value="az">A to Z</option>
+        <option value="za">Z to A</option>
+        <option value="duration">Duration</option>
+        <option value="used">Most used by me</option>
+      </select>
+    </div>
+    <div class="filters" id="filters" hidden></div>
+    <div class="chips" id="activeChips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn" id="moreBtn" type="button">Show more</button></div>
+  </section>
+
+  <!-- WORKOUT -->
+  <section class="view" id="v-workout" hidden></section>
+
+  <!-- HISTORY -->
+  <section class="view" id="v-history" hidden></section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="v-progress" hidden></section>
+
+  <!-- ROUTINES -->
+  <section class="view" id="v-routines" hidden></section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings" hidden>
+    <div class="head"><h1>Settings</h1></div>
+    <div class="panel form">
+      <label>Units
+        <select id="unit"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select>
+      </label>
+      <label>Body weight <span class="muted">(for calorie estimates)</span>
+        <input type="number" id="bw" min="20" max="400" step="0.1" inputmode="decimal">
+      </label>
+      <label>Default rest timer (seconds)
+        <input type="number" id="rest" min="0" max="900" step="5" inputmode="numeric">
+      </label>
+    </div>
+    <div class="panel">
+      <h2>Your data</h2>
+      <p class="muted">Everything is saved in this browser only. Export a backup now and then, and import it on another device.</p>
+      <div class="row">
+        <button class="btn pri" id="exportBtn" type="button">Export backup</button>
+        <label class="btn" for="importFile">Import backup</label>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn danger" id="wipeBtn" type="button">Erase all data</button>
+      </div>
+      <p class="muted" id="dataMsg"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  Exercise data by <a href="https://movekit.com" rel="noopener" target="_blank">MoveKit</a>,
+  licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener nofollow" target="_blank">CC BY 4.0</a>.
+  3D previews are MoveKit's watermarked evaluation clips, streamed from their servers for personal use.
+</footer>
+
+<!-- Exercise detail dialog -->
+<dialog id="dlg">
+  <div class="dlg-in" id="dlgBody"></div>
+</dialog>
+
+<!-- Exercise picker (for workouts and routines) -->
+<dialog id="pick">
+  <div class="dlg-in">
+    <div class="pick-head">
+      <h2 id="pickTitle">Add exercises</h2>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <input type="search" id="pq" placeholder="Search exercises" autocomplete="off">
+    <div class="chips scroll" id="pickMuscles"></div>
+    <div class="plist" id="plist"></div>
+    <div class="pick-foot">
+      <span id="pickN">0 selected</span>
+      <button class="btn pri" id="pickDone" type="button">Add</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Confirm dialog -->
+<dialog id="ask">
+  <div class="dlg-in small">
+    <p id="askText"></p>
+    <div class="row end">
+      <button class="btn" type="button" id="askNo">Cancel</button>
+      <button class="btn danger" type="button" id="askYes">OK</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Rest timer -->
+<div class="rest" id="restBar" hidden>
+  <span>Rest</span>
+  <b id="restT">1:30</b>
+  <div class="restprog"><i id="restP"></i></div>
+  <button class="btn sm" type="button" id="restMinus">−15</button>
+  <button class="btn sm" type="button" id="restPlus">+15</button>
+  <button class="btn sm pri" type="button" id="restSkip">Skip</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Offline + "Add to Home Screen" support (needs https or localhost)
+  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
