@@ -40,11 +40,41 @@ const TEMPLATES = [
     ['Full body C', [['barbell-romanian-deadlift', 3, 8, 10, 120], ['dumbbell-bench-press', 3, 8, 12, 90], ['lat-pulldown', 3, 10, 12, 90], ['barbell-walking-lunge', 2, 10, 12, 90], ['cable-rope-pushdown', 2, 10, 12, 60]]],
   ]],
 ];
+// Athletic build: full-body kettlebell program. [slug, sets, reps, repsHi, rest, note]
+const ATHLETIC = ['Athletic kettlebell', 'Three full-body days built on explosive hinges, presses, loaded carries and single-side work, for power, conditioning and a lean, athletic build. Train them on non-consecutive days; add bell weight once you hit the top of every rep range.', [
+  ['Day A · Power', [
+    ['kettlebell-halo', 2, 20, 30, 30, 'Warm-up. Slow circles, switch direction each set.'],
+    ['kettlebell-swing', 5, 15, null, 60, 'Snap the hips; the bell floats to chest height. Arms are just hooks.'],
+    ['double-kettlebell-clean-and-press', 4, 5, 6, 90, 'Clean to the rack, brace, press straight up. Lower under control.'],
+    ['kettlebell-goblet-squat', 4, 8, 10, 90, '3 s down, drive up fast.'],
+    ['kettlebell-renegade-rows', 3, 6, 8, 75, 'Per side. Feet wide, hips stay square.'],
+    ['kettlebell-farmers-carry', 3, 40, 60, 60, 'Seconds. Heavy bells, tall posture, short quick steps.'],
+  ]],
+  ['Day B · Strength', [
+    ['kettlebell-turkish-get-up', 3, 2, 3, 60, 'Per side. Eyes on the bell, move slowly.'],
+    ['kettlebell-romanian-deadlift', 4, 8, 10, 90, 'Push the hips back, flat back, feel the hamstrings stretch.'],
+    ['kettlebell-push-press', 4, 5, 6, 90, 'Per side. Quick dip, drive with the legs, lock out overhead.'],
+    ['kettlebell-walking-lunges', 3, 10, 12, 75, 'Per leg.'],
+    ['kettlebell-single-arm-row', 3, 10, 12, 60, 'Per side. Pull the elbow to the hip.'],
+    ['kettlebell-windmill', 2, 5, null, 45, 'Per side. Light bell, slow and controlled.'],
+    ['kettlebell-suitcase-carry', 3, 30, 45, 60, 'Seconds per side. Don\'t lean toward the bell.'],
+  ]],
+  ['Day C · Conditioning', [
+    ['kettlebell-swing', 10, 10, null, 45, 'Every minute on the minute: 10 hard swings, rest the rest of the minute.'],
+    ['kettlebell-thruster', 4, 8, null, 75, 'Squat and press in one smooth move.'],
+    ['kettlebell-gorilla-row', 3, 8, 10, 60, 'Per side, alternating.'],
+    ['kettlebell-sumo-deadlift', 3, 12, null, 60],
+    ['plyometric-kettlebell-push-up', 3, 6, 8, 60, 'Explode off the floor; step down to regular push-ups if form slips.'],
+    ['kettlebell-hip-thrust', 3, 12, 15, 45, 'Pause 1 s at the top.'],
+    ['kettlebell-farmers-carry', 2, 45, 60, 60, 'Seconds. Finisher.'],
+  ]],
+]];
+TEMPLATES.push(ATHLETIC);
 function fromTemplate(t, starter) {
   const [program, , days] = t;
   return days.map(([name, items]) => ({
     id: uid(), name, program, starter: !!starter,
-    items: items.filter(i => BY.has(i[0])).map(([slug, sets, reps, repsHi, rest]) => ({ slug, sets, reps, repsHi, rest, warm: 0, rpe: '', note: '' })),
+    items: items.filter(i => BY.has(i[0])).map(([slug, sets, reps, repsHi, rest, note]) => ({ slug, sets, reps, repsHi, rest, warm: 0, rpe: '', note: note || '' })),
   }));
 }
 function fresh() {
@@ -796,17 +826,21 @@ function routineCard(r) {
 
 function renderRoutines() {
   const el = $('v-routines');
-  const progs = programs(), loose = S.routines.filter(r => !r.program);
+  const progs = programs().sort((a, b) => (b === ATHLETIC[0]) - (a === ATHLETIC[0])), loose = S.routines.filter(r => !r.program);
+  const hasAthletic = progs.includes(ATHLETIC[0]);
   el.innerHTML = `<div class="head"><h1>Routines</h1>
       <p class="sub">Build your own program day by day: sets, rep ranges, RPE, rest and notes. Starting a day pre-fills your workout with these targets.</p></div>
     <div class="row" style="margin-bottom:18px">
       <button class="btn pri" type="button" id="rNew">+ New routine</button>
       <button class="btn ${rMode === 'import' ? 'on' : ''}" type="button" id="rImport">Paste a program</button>
       <button class="btn ${rMode === 'templates' ? 'on' : ''}" type="button" id="rTpl">Templates</button>
+      <label class="btn" for="rFile">Import file</label>
+      <input type="file" id="rFile" accept=".json,application/json" hidden>
     </div>
     <datalist id="progList">${progs.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
     ${rMode === 'import' ? importPanel() : ''}
     ${rMode === 'templates' ? templatePanel() : ''}
+    ${hasAthletic ? '' : athleticCard()}
     ${progs.map(p => {
       const days = S.routines.filter(r => r.program === p), nx = days.find(isNext);
       return `<section class="prog" data-prog="${esc(p)}">
@@ -819,6 +853,20 @@ function renderRoutines() {
     ${S.routines.length ? '' : `<div class="empty"><h2>No routines yet</h2><p>Start a new one, paste in a program, or add a template.</p></div>`}`;
 }
 
+function athleticCard() {
+  const [name, blurb, days] = ATHLETIC;
+  const pics = uniq(days.flatMap(d => d[1].map(i => i[0]))).map(s => BY.get(s)).filter(Boolean).slice(0, 6);
+  return `<section class="athletic">
+    <div class="ath-text">
+      <span class="ath-tag">Athletic build · kettlebells</span>
+      <h2>${esc(name)}</h2>
+      <p>${esc(blurb)}</p>
+      <ul>${days.map(d => `<li><b>${esc(d[0])}</b> · ${d[1].length} exercises</li>`).join('')}</ul>
+      <button class="btn acc" type="button" id="addAthletic">Add to my routines</button>
+    </div>
+    <div class="ath-pics">${pics.map(e => `<img src="${esc(e.poster)}" alt="${esc(e.name)}" title="${esc(e.name)}" data-open="${esc(e.slug)}" loading="lazy">`).join('')}</div>
+  </section>`;
+}
 function templatePanel() {
   return `<div class="panel tool"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Program templates</h2><button class="icon" type="button" id="toolClose" aria-label="Close">×</button></div>
     <p class="muted">Generic starting points. Add one, then edit any day to make it yours.</p>
@@ -983,6 +1031,7 @@ $('v-routines').addEventListener('click', async ev => {
   }
   if (t.id === 'rImport') { rMode = rMode === 'import' ? '' : 'import'; return renderRoutines(); }
   if (t.id === 'rTpl') { rMode = rMode === 'templates' ? '' : 'templates'; return renderRoutines(); }
+  if (t.id === 'addAthletic') { fromTemplate(ATHLETIC).forEach(r => S.routines.push(r)); save(); renderRoutines(); return toast('Added Athletic kettlebell'); }
   if (t.closest('#toolClose')) { rMode = ''; return renderRoutines(); }
   if (t.dataset.tpl) {
     const tp = TEMPLATES[+t.dataset.tpl]; let name = tp[0], k = 2;
@@ -1044,7 +1093,34 @@ $('v-routines').addEventListener('input', ev => {
   delete r.starter; save();
 });
 // re-group when the program field loses focus, so typing isn't interrupted
-$('v-routines').addEventListener('change', ev => { if (ev.target.dataset.rprog !== undefined || ev.target.dataset.rname !== undefined) renderRoutines(); });
+$('v-routines').addEventListener('change', ev => {
+  if (ev.target.id === 'rFile') return importRoutineFile(ev.target);
+  if (ev.target.dataset.rprog !== undefined || ev.target.dataset.rname !== undefined) renderRoutines();
+});
+
+// Merge routines from a file (a program file, or the routines inside a full backup). Workout history is untouched.
+async function importRoutineFile(input) {
+  const f = input.files[0]; input.value = ''; if (!f) return;
+  let d;
+  try { d = JSON.parse(await f.text()); if (!Array.isArray(d.routines)) throw 0; }
+  catch { return toast('That file has no Lift log routines in it'); }
+  let dropped = 0;
+  const incoming = d.routines.map(r => ({
+    id: uid(), name: String(r.name || 'Routine').slice(0, 80), program: String(r.program || '').slice(0, 80),
+    items: (r.items || []).filter(i => BY.has(i.slug) || (dropped++, false)).map(i => ({
+      slug: i.slug, sets: +i.sets || 3, reps: i.reps ?? null, repsHi: i.repsHi ?? null, rpe: String(i.rpe || ''), rest: i.rest ?? null, warm: +i.warm || 0, note: String(i.note || ''),
+    })),
+  })).filter(r => r.items.length);
+  if (!incoming.length) return toast('No routines found in that file');
+  const progs = uniq(incoming.map(r => r.program).filter(Boolean)), clash = progs.filter(p => programs().includes(p));
+  const msg = `Add ${incoming.length} routine${incoming.length > 1 ? 's' : ''}${progs.length ? ` in ${progs.length} program${progs.length > 1 ? 's' : ''}` : ''}?` +
+    (clash.length ? ` This replaces your existing ${clash.map(p => '“' + p + '”').join(', ')}.` : '') + ' Your workout history is kept.';
+  if (!await ask(msg, 'Import')) return;
+  S.routines = S.routines.filter(r => !clash.includes(r.program)).concat(incoming);
+  clash.forEach(p => delete S.nextDay[p]);
+  save(); rMode = ''; renderRoutines();
+  toast(`Imported ${incoming.length} routines` + (dropped ? ` (${dropped} unknown exercises skipped)` : ''));
+}
 
 /* =========================================================
    SETTINGS

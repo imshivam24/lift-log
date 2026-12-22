@@ -292,6 +292,18 @@ tr.done .done-btn{background:var(--ok);border-color:var(--ok);color:#fff}
 .imp-row.miss img{filter:grayscale(1);opacity:.5}
 .flag{font-size:12.5px;font-weight:600;color:#c27c00}
 
+/* athletic kettlebell section */
+.athletic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;background:#0b0f14;color:#eef1f4;border-radius:20px;padding:24px;margin-bottom:26px;overflow:hidden}
+.ath-text{display:grid;gap:10px;align-content:start}
+.ath-text h2{font-size:clamp(26px,3.4vw,36px)}
+.ath-text p{margin:0;color:#c4ccd5;max-width:52ch}
+.ath-text ul{margin:0;padding-left:18px;color:#c4ccd5}
+.ath-text .btn{justify-self:start;min-height:48px;padding:0 22px}
+.ath-tag{justify-self:start;font-size:13px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:3px 10px}
+.ath-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ath-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#1b222b;cursor:pointer}
+.prog[data-prog="Athletic kettlebell"] .prog-head h2::after{content:"Athletic";font:600 12px Inter,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
 /* ---------- phones ---------- */
 @media(max-width:720px){
   .top{backdrop-filter:none;background:var(--bg);padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -344,6 +356,9 @@ tr.done .done-btn{background:var(--ok);border-color:var(--ok);color:#fff}
   .done-btn{width:44px;height:44px}
   .sets .icon{width:32px}
 
+  .athletic{grid-template-columns:minmax(0,1fr);padding:18px}
+  .ath-pics{order:-1}
+  .ath-pics img:nth-child(n+4){display:none}
   .rt-f{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rt-top{flex-wrap:wrap}
   .rt-top .act{width:100%;justify-content:flex-end;margin-top:-6px}
