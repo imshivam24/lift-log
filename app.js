@@ -840,6 +840,7 @@ function renderRoutines() {
     <datalist id="progList">${progs.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
     ${rMode === 'import' ? importPanel() : ''}
     ${rMode === 'templates' ? templatePanel() : ''}
+    ${(window.PROGRAMS || []).filter(p => !progs.some(x => x.startsWith(p.key))).map(programCard).join('')}
     ${hasAthletic ? '' : athleticCard()}
     ${progs.map(p => {
       const days = S.routines.filter(r => r.program === p), nx = days.find(isNext);
@@ -853,6 +854,22 @@ function renderRoutines() {
     ${S.routines.length ? '' : `<div class="empty"><h2>No routines yet</h2><p>Start a new one, paste in a program, or add a template.</p></div>`}`;
 }
 
+// Built-in multi-phase programs from programs.js
+const PHASE_WEEKS = l => { const m = String(l).match(/weeks? (\d+)(?:-(\d+))?/i); return m ? (m[2] ? m[2] - m[1] + 1 : 1) : 1; };
+function programCard(p) {
+  const total = p.phases.reduce((a, l) => a + PHASE_WEEKS(l), 0);
+  const pics = uniq(p.routines.flatMap(r => r.items.map(i => i.slug))).map(s => BY.get(s)).filter(Boolean).slice(0, 6);
+  return `<section class="athletic feat" data-feat="${esc(p.key)}">
+    <div class="ath-text">
+      <span class="ath-tag">${esc(p.tag)}</span>
+      <h2>${esc(p.title)}</h2>
+      <p>${esc(p.blurb)}</p>
+      <div class="phases">${p.phases.map((l, i) => `<div style="flex:${PHASE_WEEKS(l)}" class="ph${i}"><b>${esc(l.replace(/^\d+ /, '').split(' · ')[0])}</b><span>${esc(l.split(' · ')[1] || '')}</span></div>`).join('')}</div>
+      <button class="btn acc" type="button" data-addfeat="${esc(p.key)}">Add all ${p.phases.length} phases · ${total} weeks</button>
+    </div>
+    <div class="ath-pics">${pics.map(e => `<img src="${esc(e.poster)}" alt="${esc(e.name)}" title="${esc(e.name)}" data-open="${esc(e.slug)}" loading="lazy">`).join('')}</div>
+  </section>`;
+}
 function athleticCard() {
   const [name, blurb, days] = ATHLETIC;
   const pics = uniq(days.flatMap(d => d[1].map(i => i[0]))).map(s => BY.get(s)).filter(Boolean).slice(0, 6);
@@ -1031,6 +1048,12 @@ $('v-routines').addEventListener('click', async ev => {
   }
   if (t.id === 'rImport') { rMode = rMode === 'import' ? '' : 'import'; return renderRoutines(); }
   if (t.id === 'rTpl') { rMode = rMode === 'templates' ? '' : 'templates'; return renderRoutines(); }
+  const af = t.closest('[data-addfeat]');
+  if (af) {
+    const p = (window.PROGRAMS || []).find(x => x.key === af.dataset.addfeat);
+    p.routines.forEach(r => S.routines.push({ id: uid(), name: r.name, program: r.program, items: r.items.map(i => ({ ...i })) }));
+    save(); renderRoutines(); return toast(`Added ${p.title}: ${p.routines.length} routines`);
+  }
   if (t.id === 'addAthletic') { fromTemplate(ATHLETIC).forEach(r => S.routines.push(r)); save(); renderRoutines(); return toast('Added Athletic kettlebell'); }
   if (t.closest('#toolClose')) { rMode = ''; return renderRoutines(); }
   if (t.dataset.tpl) {

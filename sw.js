@@ -1,7 +1,7 @@
 // Caches the app's own files so it opens offline. Exercise videos and posters
 // still stream from MoveKit and need a connection.
-const CACHE = 'liftlog-v3';
-const SHELL = ['./', 'index.html', 'app.js', 'styles.css', 'data.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'liftlog-v4';
+const SHELL = ['./', 'index.html', 'app.js', 'styles.css', 'data.js', 'programs.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
