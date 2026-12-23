@@ -3,6 +3,8 @@
 
 /* ---------- data ---------- */
 const EX = window.EXERCISES || [];
+const CDN = 'https://previews.movekit.com/exercises/';
+EX.forEach(e => { e.poster = CDN + e.slug + '/poster-thumb.webp'; e.preview = CDN + e.slug + '/video.mp4'; });
 const BY = new Map(EX.map(e => [e.slug, e]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,36 +23,10 @@ const isTime = e => !!e && (e.forceType === 'static' || (e.movementPattern || []
 
 /* ---------- storage ---------- */
 const KEY = 'liftlog:v1';
-// Generic program templates: [program, [[day, [[slug, sets, reps, repsHi, rest(sec)]...]]...]]
-const TEMPLATES = [
-  ['Push / Pull / Legs', 'Three days, each hitting one movement type. Run it 3 or 6 days a week.', [
-    ['Push day', [['barbell-bench-press', 4, 6, 8, 150], ['barbell-incline-bench-press', 3, 8, 10, 120], ['barbell-overhead-press', 3, 6, 8, 120], ['dumbbell-lateral-raise', 3, 12, 15, 60], ['cable-rope-pushdown', 3, 10, 12, 60]]],
-    ['Pull day', [['barbell-deadlift', 3, 5, 5, 180], ['pull-ups', 3, 6, 10, 120], ['barbell-bent-over-row', 3, 8, 10, 120], ['cable-seated-rope-face-pull', 3, 12, 15, 60], ['barbell-curl', 3, 8, 12, 60], ['dumbbell-hammer-curl', 3, 10, 12, 60]]],
-    ['Leg day', [['barbell-squat', 4, 5, 8, 180], ['barbell-romanian-deadlift', 3, 8, 10, 120], ['barbell-walking-lunge', 3, 10, 12, 90], ['machine-leg-extension', 3, 12, 15, 60], ['lying-leg-curl', 3, 10, 12, 60], ['calf-raise-seated', 3, 12, 15, 60]]],
-  ]],
-  ['Upper / Lower', 'Four days: two upper-body, two lower-body sessions a week.', [
-    ['Upper A', [['barbell-bench-press', 4, 5, 8, 150], ['barbell-bent-over-row', 4, 6, 10, 120], ['barbell-overhead-press', 3, 8, 10, 120], ['lat-pulldown', 3, 10, 12, 90], ['barbell-curl', 2, 10, 12, 60], ['cable-rope-pushdown', 2, 10, 12, 60]]],
-    ['Lower A', [['barbell-squat', 4, 5, 8, 180], ['barbell-romanian-deadlift', 3, 8, 10, 120], ['machine-leg-press', 3, 10, 12, 90], ['lying-leg-curl', 3, 10, 12, 60], ['standing-calf-raise-machine', 4, 10, 15, 60]]],
-    ['Upper B', [['dumbbell-bench-press', 4, 8, 10, 120], ['pull-ups', 4, 6, 10, 120], ['dumbbell-lateral-raise', 3, 12, 15, 60], ['machine-seated-cable-row', 3, 10, 12, 90], ['dumbbell-hammer-curl', 3, 10, 12, 60], ['ez-bar-skullcrusher', 3, 10, 12, 60]]],
-    ['Lower B', [['barbell-deadlift', 3, 3, 5, 180], ['bulgarian-split-squat', 3, 8, 10, 90], ['barbell-hip-thrust', 3, 8, 12, 90], ['machine-leg-extension', 3, 12, 15, 60], ['hanging-leg-raise', 3, 10, 15, 60]]],
-  ]],
-  ['Full body', 'Three full-body sessions a week. Good for beginners or busy weeks.', [
-    ['Full body A', [['barbell-squat', 3, 5, 8, 150], ['barbell-bench-press', 3, 5, 8, 150], ['barbell-bent-over-row', 3, 8, 10, 120], ['dumbbell-lateral-raise', 2, 12, 15, 60], ['front-plank', 3, 30, 45, 45]]],
-    ['Full body B', [['barbell-deadlift', 3, 3, 5, 180], ['barbell-overhead-press', 3, 6, 8, 120], ['pull-ups', 3, 6, 10, 120], ['dumbbell-goblet-squat', 2, 10, 12, 90], ['barbell-curl', 2, 10, 12, 60]]],
-    ['Full body C', [['barbell-romanian-deadlift', 3, 8, 10, 120], ['dumbbell-bench-press', 3, 8, 12, 90], ['lat-pulldown', 3, 10, 12, 90], ['barbell-walking-lunge', 2, 10, 12, 90], ['cable-rope-pushdown', 2, 10, 12, 60]]],
-  ]],
-];
-function fromTemplate(t, starter) {
-  const [program, , days] = t;
-  return days.map(([name, items]) => ({
-    id: uid(), name, program, starter: !!starter,
-    items: items.filter(i => BY.has(i[0])).map(([slug, sets, reps, repsHi, rest, note]) => ({ slug, sets, reps, repsHi, rest, warm: 0, rpe: '', note: note || '' })),
-  }));
-}
 function fresh() {
   return {
     v: 1, settings: { unit: 'kg', bw: 70, rest: 90 }, favs: [], history: [], active: null, nextDay: {},
-    routines: fromTemplate(TEMPLATES[0], true),
+    routines: [],
   };
 }
 let S;
@@ -457,7 +433,7 @@ function renderWStats() {
 }
 function renderStart(el) {
   const recent = S.history.slice(-3).reverse();
-  const strip = S.routines[0]?.items.slice(0, 4).map(i => BY.get(i.slug)).filter(Boolean) || EX.slice(0, 4);
+  const strip = (S.routines[0]?.items || FEATURED.map(slug => ({ slug }))).slice(0, 4).map(i => BY.get(i.slug)).filter(Boolean);
   el.innerHTML = `
     <div class="start">
       <div class="hero">
@@ -468,7 +444,7 @@ function renderStart(el) {
       </div>
       <div class="panel" style="margin:0">
         <h2>Routines</h2>
-        <div class="rlist">${orderedRoutines().map(r => `<div class="ritem"><div><b>${esc(r.name)}</b>${isNext(r) ? ' <span class="next">Up next</span>' : ''}<small>${r.program ? esc(r.program) + ' · ' : ''}${r.items.length} exercises · ${esc(uniq(r.items.flatMap(i => BY.get(i.slug)?.primaryMuscles || [])).slice(0, 3).join(', '))}</small></div><button class="btn sm ${isNext(r) ? 'acc' : 'pri'}" type="button" data-start="${r.id}">Start</button></div>`).join('') || '<p class="muted">No routines yet. Build one in the Routines tab.</p>'}</div>
+        <div class="rlist">${orderedRoutines().map(r => `<div class="ritem"><div><b>${esc(r.name)}</b>${isNext(r) ? ' <span class="next">Up next</span>' : ''}<small>${r.program ? esc(r.program) + ' · ' : ''}${r.items.length} exercises · ${esc(uniq(r.items.flatMap(i => BY.get(i.slug)?.primaryMuscles || [])).slice(0, 3).join(', '))}</small></div><button class="btn sm ${isNext(r) ? 'acc' : 'pri'}" type="button" data-start="${r.id}">Start</button></div>`).join('') || '<p class="muted">No routines yet. Add a built-in program or build your own in the Routines tab.</p>'}</div>
         ${recent.length ? `<h2 style="margin-top:18px">Repeat a recent one</h2><div class="rlist">${recent.map(w => `<div class="ritem"><div><b>${esc(w.name)}</b><small>${new Date(w.start).toLocaleDateString()} · ${w.ex.length} exercises</small></div><button class="btn sm" type="button" data-repeat="${w.id}">Repeat</button></div>`).join('')}</div>` : ''}
       </div>
     </div>`;
@@ -722,7 +698,7 @@ const chartRO = new ResizeObserver(() => { if (view === 'progress') drawChart();
 chartRO.observe($('v-progress'));
 
 /* =========================================================
-   ROUTINES: program builder, templates, paste-in importer
+   ROUTINES: program builder, built-in programs, paste-in importer, file import
    ========================================================= */
 let rEdit = null, rMode = '', imp = null; // imp = { program, days:[{name, items:[...]}], note }
 
@@ -801,13 +777,11 @@ function renderRoutines() {
     <div class="row" style="margin-bottom:18px">
       <button class="btn pri" type="button" id="rNew">+ New routine</button>
       <button class="btn ${rMode === 'import' ? 'on' : ''}" type="button" id="rImport">Paste a program</button>
-      <button class="btn ${rMode === 'templates' ? 'on' : ''}" type="button" id="rTpl">Templates</button>
       <label class="btn" for="rFile">Import file</label>
       <input type="file" id="rFile" accept=".json,application/json" hidden>
     </div>
     <datalist id="progList">${progs.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
     ${rMode === 'import' ? importPanel() : ''}
-    ${rMode === 'templates' ? templatePanel() : ''}
     ${(window.PROGRAMS || []).filter(p => !progs.some(x => x.startsWith(p.key))).map(programCard).join('')}
     ${progs.map(p => {
       const days = S.routines.filter(r => r.program === p), nx = days.find(isNext);
@@ -818,7 +792,7 @@ function renderRoutines() {
         ${days.map(routineCard).join('')}</section>`;
     }).join('')}
     ${loose.length ? `<section class="prog">${progs.length ? '<div class="prog-head"><h2>Single routines</h2></div>' : ''}${loose.map(routineCard).join('')}</section>` : ''}
-    ${S.routines.length ? '' : `<div class="empty"><h2>No routines yet</h2><p>Start a new one, paste in a program, or add a template.</p></div>`}`;
+    ${S.routines.length ? '' : `<div class="empty"><h2>No routines yet</h2><p>Add a built-in program above, start a new routine, or paste in a program.</p></div>`}`;
 }
 
 // Built-in multi-phase programs from programs.js
@@ -838,14 +812,6 @@ function programCard(p) {
     <div class="ath-pics">${pics.map(e => `<img src="${esc(e.poster)}" alt="${esc(e.name)}" title="${esc(e.name)}" data-open="${esc(e.slug)}" loading="lazy">`).join('')}</div>
   </section>`;
 }
-function templatePanel() {
-  return `<div class="panel tool"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Program templates</h2><button class="icon" type="button" id="toolClose" aria-label="Close">×</button></div>
-    <p class="muted">Generic starting points. Add one, then edit any day to make it yours.</p>
-    <div class="tpls">${TEMPLATES.map((t, i) => `<div class="tpl"><h3>${esc(t[0])}</h3><p class="muted">${esc(t[1])}</p>
-      <ul>${t[2].map(d => `<li><b>${esc(d[0])}</b> · ${d[1].length} exercises</li>`).join('')}</ul>
-      <button class="btn sm pri" type="button" data-tpl="${i}">Add ${t[2].length} days</button></div>`).join('')}</div></div>`;
-}
-
 /* ---------- paste-in importer ---------- */
 const STOP = new Set(['the', 'a', 'an', 'with', 'on', 'of', 'and', 'to', 'for', 'in', 'or', 'w']);
 const SYN = { db: 'dumbbell', dbs: 'dumbbell', bb: 'barbell', kb: 'kettlebell', ohp: 'overhead press', rdl: 'romanian deadlift', rdls: 'romanian deadlift', sldl: 'stiff leg deadlift', bw: 'bodyweight', ez: 'ez bar', tri: 'triceps', bi: 'biceps', pec: 'chest', 'pecs': 'chest', delt: 'delt', lats: 'lat', ghr: 'glute ham raise', bss: 'bulgarian split squat', mil: 'military' };
@@ -1001,7 +967,6 @@ $('v-routines').addEventListener('click', async ev => {
     const inp = document.querySelector(`[data-rid="${r.id}"] [data-rname]`); inp?.scrollIntoView({ block: 'center' }); inp?.select(); return;
   }
   if (t.id === 'rImport') { rMode = rMode === 'import' ? '' : 'import'; return renderRoutines(); }
-  if (t.id === 'rTpl') { rMode = rMode === 'templates' ? '' : 'templates'; return renderRoutines(); }
   const af = t.closest('[data-addfeat]');
   if (af) {
     const p = (window.PROGRAMS || []).find(x => x.key === af.dataset.addfeat);
@@ -1009,12 +974,6 @@ $('v-routines').addEventListener('click', async ev => {
     save(); renderRoutines(); return toast(`Added ${p.title}: ${p.routines.length} routines`);
   }
   if (t.closest('#toolClose')) { rMode = ''; return renderRoutines(); }
-  if (t.dataset.tpl) {
-    const tp = TEMPLATES[+t.dataset.tpl]; let name = tp[0], k = 2;
-    while (programs().includes(name)) name = tp[0] + ' ' + k++;
-    fromTemplate(tp).forEach(r => { r.program = name; S.routines.push(r); });
-    save(); rMode = ''; renderRoutines(); return toast(`Added ${name}`);
-  }
   if (t.id === 'impParse') {
     const text = $('impText').value, program = $('impName').value.trim();
     imp = { text, program, ...parseProgram(text) };
@@ -1044,7 +1003,7 @@ $('v-routines').addEventListener('click', async ev => {
   const op = t.closest('[data-open]'); if (op) return openDetail(op.dataset.open);
   const b = t.closest('[data-r]'); if (!b) return;
   const r = S.routines.find(x => x.id === b.closest('[data-rid]').dataset.rid), i = +b.closest('[data-i]')?.dataset.i;
-  const act = b.dataset.r, re = () => { delete r.starter; save(); renderRoutines(); };
+  const act = b.dataset.r, re = () => { save(); renderRoutines(); };
   if (act === 'start') return startRoutine(r);
   if (act === 'edit') { rEdit = rEdit === r.id ? null : r.id; return renderRoutines(); }
   if (act === 'add') return openPicker('Add to ' + r.name, slugs => { slugs.forEach(s => r.items.push(newItem(s))); re(); });
@@ -1066,7 +1025,7 @@ $('v-routines').addEventListener('input', ev => {
     const it = r.items[+t.closest('[data-i]').dataset.i], k = t.dataset.rf;
     it[k] = k === 'rpe' || k === 'note' ? t.value : t.value === '' ? null : Math.max(0, Math.round(+t.value));
   }
-  delete r.starter; save();
+  save();
 });
 // re-group when the program field loses focus, so typing isn't interrupted
 $('v-routines').addEventListener('change', ev => {

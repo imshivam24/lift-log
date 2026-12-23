@@ -269,10 +269,6 @@ tr.done .done-btn{background:var(--ok);border-color:var(--ok);color:#fff}
 .rt-f .wide{grid-column:1/-1}
 .rt-f .wide input{text-align:left;padding:0 12px}
 .tool{border-color:var(--ink)}
-.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.tpl{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
-.tpl p{margin:0;font-size:14px}
-.tpl ul{margin:0;padding-left:18px;font-size:14px}
 #impText{font:15px/1.5 ui-monospace,Consolas,monospace;min-height:200px}
 .warn{background:color-mix(in srgb,#f5a524 18%,var(--card));border-radius:10px;padding:10px 12px;font-size:14px}
 .imp-day{margin-top:16px;display:grid;gap:6px}
