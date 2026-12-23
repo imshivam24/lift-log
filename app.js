@@ -74,7 +74,6 @@ const e1rm = (w, r) => !w || !r ? 0 : r === 1 ? w : w * (1 + r / 30);
 const fmtDur = ms => { const m = Math.round(ms / 60000); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
 const clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const fmtSet = (s, e) => isTime(e) ? (s.t || 0) + ' s' + (s.w ? ' @ ' + toDisp(s.w) + ' ' + U() : '') : (s.w ? toDisp(s.w) + ' ' + U() + ' × ' : '') + (s.r || 0) + (s.w ? '' : ' reps');
-const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
 const weekStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
 
 /* ---------- toast + confirm ---------- */
@@ -833,6 +832,7 @@ function programCard(p) {
       <h2>${esc(p.title)}</h2>
       <p>${esc(p.blurb)}</p>
       <div class="phases">${p.phases.map((l, i) => `<div style="flex:${PHASE_WEEKS(l)}" class="ph${i}"><b>${esc(l.replace(/^\d+ /, '').split(' · ')[0])}</b><span>${esc(l.split(' · ')[1] || '')}</span></div>`).join('')}</div>
+      ${p.credit ? `<p class="credit">${esc(p.credit)}</p>` : ''}
       <button class="btn acc" type="button" data-addfeat="${esc(p.key)}">Add all ${p.phases.length} phases · ${total} weeks</button>
     </div>
     <div class="ath-pics">${pics.map(e => `<img src="${esc(e.poster)}" alt="${esc(e.name)}" title="${esc(e.name)}" data-open="${esc(e.slug)}" loading="lazy">`).join('')}</div>
