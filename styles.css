@@ -302,7 +302,7 @@ tr.done .done-btn{background:var(--ok);border-color:var(--ok);color:#fff}
 .ath-tag{justify-self:start;font-size:13px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:3px 10px}
 .ath-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ath-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#1b222b;cursor:pointer}
-.prog[data-prog="Athletic kettlebell"] .prog-head h2::after{content:"Athletic";font:600 12px Inter,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.prog[data-prog^="Athletic"] .prog-head h2::after{content:"Athletic";font:600 12px Inter,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 
 /* ---------- phones ---------- */
 @media(max-width:720px){

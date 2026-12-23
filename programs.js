@@ -1,4 +1,4 @@
-// Built-in programs (original design for Lift log).
+// Built-in programs (original designs for Lift log).
 window.PROGRAMS = [
  {
   "key": "Hypertrophy PPL",
@@ -1703,6 +1703,723 @@ window.PROGRAMS = [
       "rpe": "6-7",
       "rest": 45,
       "note": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "Athletic KB",
+  "title": "Athletic kettlebell",
+  "tag": "Athletic build · kettlebells · 3 days/week",
+  "blurb": "A 12-week kettlebell plan in three phases: learn the movements, build strength and power with heavier bells, then turn it into conditioning with EMOMs and short rest. Every day mixes an explosive hinge, a leg exercise, a press and a row, and finishes with loaded carries or core work.",
+  "phases": [
+   "1 Foundation · weeks 1-4",
+   "2 Strength & power · weeks 5-8",
+   "3 Conditioning · weeks 9-12"
+  ],
+  "routines": [
+   {
+    "name": "Day A · Hinge & press",
+    "program": "Athletic KB · 1 Foundation · weeks 1-4",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Foundation phase: learn each movement with a moderate bell, finishing sets with 2-3 good reps left. Add reps week to week. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-sumo-deadlift",
+      "warm": 1,
+      "sets": 3,
+      "reps": 10,
+      "repsHi": 12,
+      "rpe": "7",
+      "rest": 75,
+      "note": "Learn the hinge: hips back, flat back, stand tall."
+     },
+     {
+      "slug": "kettlebell-swing",
+      "warm": 0,
+      "sets": 3,
+      "reps": 10,
+      "repsHi": null,
+      "rpe": "7",
+      "rest": 60,
+      "note": "Snap the hips; arms are just hooks. Stop each set while it still looks crisp."
+     },
+     {
+      "slug": "kettlebell-goblet-squat",
+      "warm": 1,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 12,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": "Elbows inside the knees, sit deep."
+     },
+     {
+      "slug": "kettlebell-floor-press",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 12,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-single-arm-row",
+      "warm": 0,
+      "sets": 3,
+      "reps": 10,
+      "repsHi": 12,
+      "rpe": "7-8",
+      "rest": 60,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-suitcase-carry",
+      "warm": 0,
+      "sets": 3,
+      "reps": 30,
+      "repsHi": null,
+      "rpe": "",
+      "rest": 60,
+      "note": "Seconds per side. Stay perfectly upright."
+     }
+    ]
+   },
+   {
+    "name": "Day B · Get-up & lunge",
+    "program": "Athletic KB · 1 Foundation · weeks 1-4",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Foundation phase: learn each movement with a moderate bell, finishing sets with 2-3 good reps left. Add reps week to week. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-turkish-get-up",
+      "warm": 0,
+      "sets": 3,
+      "reps": 1,
+      "repsHi": 2,
+      "rpe": "7",
+      "rest": 60,
+      "note": "Per side. Light bell, learn every step slowly."
+     },
+     {
+      "slug": "kettlebell-romanian-deadlift",
+      "warm": 1,
+      "sets": 3,
+      "reps": 10,
+      "repsHi": 12,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-walking-lunges",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": "Per leg."
+     },
+     {
+      "slug": "two-arm-kettlebell-military-press",
+      "warm": 1,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-gorilla-row",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "7-8",
+      "rest": 60,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-hip-thrust",
+      "warm": 0,
+      "sets": 3,
+      "reps": 12,
+      "repsHi": 15,
+      "rpe": "8",
+      "rest": 60,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-farmers-carry",
+      "warm": 0,
+      "sets": 2,
+      "reps": 30,
+      "repsHi": 40,
+      "rpe": "",
+      "rest": 60,
+      "note": "Seconds."
+     }
+    ]
+   },
+   {
+    "name": "Day C · Swing & stability",
+    "program": "Athletic KB · 1 Foundation · weeks 1-4",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Foundation phase: learn each movement with a moderate bell, finishing sets with 2-3 good reps left. Add reps week to week. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-swing",
+      "warm": 0,
+      "sets": 5,
+      "reps": 10,
+      "repsHi": null,
+      "rpe": "7-8",
+      "rest": 60,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-assisted-bulgarian-split-squat",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": "Per leg."
+     },
+     {
+      "slug": "kettlebell-seated-overhead-press",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "7-8",
+      "rest": 75,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-row",
+      "warm": 0,
+      "sets": 3,
+      "reps": 10,
+      "repsHi": 12,
+      "rpe": "7-8",
+      "rest": 60,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-windmill",
+      "warm": 0,
+      "sets": 2,
+      "reps": 5,
+      "repsHi": null,
+      "rpe": "7",
+      "rest": 45,
+      "note": "Per side. Light bell, eyes on it."
+     },
+     {
+      "slug": "kettlebell-farmers-carry",
+      "warm": 0,
+      "sets": 3,
+      "reps": 40,
+      "repsHi": null,
+      "rpe": "",
+      "rest": 60,
+      "note": "Seconds."
+     }
+    ]
+   },
+   {
+    "name": "Day A · Hinge & press",
+    "program": "Athletic KB · 2 Strength & power · weeks 5-8",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Strength & power phase: heavier bells, fewer reps, every rep fast and crisp. Rest fully between sets. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-swing",
+      "warm": 1,
+      "sets": 6,
+      "reps": 8,
+      "repsHi": null,
+      "rpe": "8",
+      "rest": 75,
+      "note": "Heavier bell. Every rep explosive; stop when speed drops."
+     },
+     {
+      "slug": "double-kettlebell-clean-and-press",
+      "warm": 1,
+      "sets": 5,
+      "reps": 3,
+      "repsHi": 5,
+      "rpe": "8-9",
+      "rest": 150,
+      "note": "Two bells. Clean, brace, press. Quality over reps."
+     },
+     {
+      "slug": "kettlebell-goblet-squat",
+      "warm": 1,
+      "sets": 4,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 120,
+      "note": "Heaviest bell you can hold well."
+     },
+     {
+      "slug": "kettlebell-renegade-rows",
+      "warm": 0,
+      "sets": 4,
+      "reps": 5,
+      "repsHi": 6,
+      "rpe": "8-9",
+      "rest": 90,
+      "note": "Per side. Wide feet, hips square."
+     },
+     {
+      "slug": "kettlebell-farmers-carry",
+      "warm": 0,
+      "sets": 4,
+      "reps": 30,
+      "repsHi": 40,
+      "rpe": "",
+      "rest": 90,
+      "note": "Seconds. Heavy bells."
+     }
+    ]
+   },
+   {
+    "name": "Day B · Get-up & lunge",
+    "program": "Athletic KB · 2 Strength & power · weeks 5-8",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Strength & power phase: heavier bells, fewer reps, every rep fast and crisp. Rest fully between sets. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-turkish-get-up",
+      "warm": 1,
+      "sets": 4,
+      "reps": 1,
+      "repsHi": 2,
+      "rpe": "8",
+      "rest": 90,
+      "note": "Per side. Heavier than phase 1, same control."
+     },
+     {
+      "slug": "single-leg-kettlebell-romanian-deadlift-deficit",
+      "warm": 0,
+      "sets": 4,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 90,
+      "note": "Per leg. Balance and hamstrings."
+     },
+     {
+      "slug": "kettlebell-push-press",
+      "warm": 1,
+      "sets": 5,
+      "reps": 3,
+      "repsHi": 5,
+      "rpe": "8-9",
+      "rest": 120,
+      "note": "Per side. Quick dip, drive with the legs."
+     },
+     {
+      "slug": "kettlebell-assisted-bulgarian-split-squat",
+      "warm": 0,
+      "sets": 3,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 90,
+      "note": "Per leg, heavier bell."
+     },
+     {
+      "slug": "kettlebell-gorilla-row",
+      "warm": 0,
+      "sets": 4,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 90,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-suitcase-carry",
+      "warm": 0,
+      "sets": 3,
+      "reps": 30,
+      "repsHi": 40,
+      "rpe": "",
+      "rest": 75,
+      "note": "Seconds per side."
+     }
+    ]
+   },
+   {
+    "name": "Day C · Swing & stability",
+    "program": "Athletic KB · 2 Strength & power · weeks 5-8",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Strength & power phase: heavier bells, fewer reps, every rep fast and crisp. Rest fully between sets. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-swing",
+      "warm": 0,
+      "sets": 10,
+      "reps": 5,
+      "repsHi": null,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": "Power sets: 5 heavy, fast swings, 45 s rest. Ten rounds."
+     },
+     {
+      "slug": "kettlebell-thruster",
+      "warm": 1,
+      "sets": 4,
+      "reps": 5,
+      "repsHi": 6,
+      "rpe": "8-9",
+      "rest": 120,
+      "note": ""
+     },
+     {
+      "slug": "plyometric-kettlebell-push-up",
+      "warm": 0,
+      "sets": 4,
+      "reps": 5,
+      "repsHi": null,
+      "rpe": "8",
+      "rest": 90,
+      "note": "Max height each rep."
+     },
+     {
+      "slug": "kettlebell-sumo-deadlift",
+      "warm": 1,
+      "sets": 4,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 120,
+      "note": "Heaviest bell, slow lowering."
+     },
+     {
+      "slug": "kettlebell-windmill",
+      "warm": 0,
+      "sets": 3,
+      "reps": 3,
+      "repsHi": 5,
+      "rpe": "8",
+      "rest": 60,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-row-single",
+      "warm": 0,
+      "sets": 3,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 75,
+      "note": "Per side. Heavy, pause at the top."
+     },
+     {
+      "slug": "kettlebell-hip-thrust",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "8-9",
+      "rest": 75,
+      "note": "2 s squeeze at the top."
+     },
+     {
+      "slug": "kettlebell-suitcase-carry",
+      "warm": 0,
+      "sets": 2,
+      "reps": 30,
+      "repsHi": 40,
+      "rpe": "",
+      "rest": 60,
+      "note": "Seconds per side."
+     }
+    ]
+   },
+   {
+    "name": "Day A · Hinge & press",
+    "program": "Athletic KB · 3 Conditioning · weeks 9-12",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Conditioning phase: lighter bells, more reps, short rest. Week 12 is a deload: half the sets, easy pace. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-swing",
+      "warm": 0,
+      "sets": 10,
+      "reps": 15,
+      "repsHi": null,
+      "rpe": "8",
+      "rest": 45,
+      "note": "EMOM: 15 swings at the start of every minute for 10 minutes."
+     },
+     {
+      "slug": "kettlebell-thruster",
+      "warm": 0,
+      "sets": 4,
+      "reps": 10,
+      "repsHi": null,
+      "rpe": "8-9",
+      "rest": 60,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-renegade-rows",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-walking-lunges",
+      "warm": 0,
+      "sets": 3,
+      "reps": 12,
+      "repsHi": null,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": "Per leg."
+     },
+     {
+      "slug": "kettlebell-farmers-carry",
+      "warm": 0,
+      "sets": 3,
+      "reps": 45,
+      "repsHi": 60,
+      "rpe": "",
+      "rest": 45,
+      "note": "Seconds."
+     }
+    ]
+   },
+   {
+    "name": "Day B · Get-up & lunge",
+    "program": "Athletic KB · 3 Conditioning · weeks 9-12",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Conditioning phase: lighter bells, more reps, short rest. Week 12 is a deload: half the sets, easy pace. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-turkish-get-up",
+      "warm": 0,
+      "sets": 3,
+      "reps": 2,
+      "repsHi": null,
+      "rpe": "7",
+      "rest": 45,
+      "note": "Per side. Moderate bell, smooth and continuous."
+     },
+     {
+      "slug": "double-kettlebell-clean-and-press",
+      "warm": 0,
+      "sets": 5,
+      "reps": 6,
+      "repsHi": 8,
+      "rpe": "8-9",
+      "rest": 60,
+      "note": "Moderate bells, steady pace, short rest."
+     },
+     {
+      "slug": "kettlebell-goblet-squat",
+      "warm": 0,
+      "sets": 4,
+      "reps": 15,
+      "repsHi": 20,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-single-arm-row",
+      "warm": 0,
+      "sets": 3,
+      "reps": 12,
+      "repsHi": 15,
+      "rpe": "8-9",
+      "rest": 30,
+      "note": "Per side."
+     },
+     {
+      "slug": "plyometric-kettlebell-push-up",
+      "warm": 0,
+      "sets": 3,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-suitcase-carry",
+      "warm": 0,
+      "sets": 3,
+      "reps": 45,
+      "repsHi": null,
+      "rpe": "",
+      "rest": 30,
+      "note": "Seconds per side."
+     }
+    ]
+   },
+   {
+    "name": "Day C · Swing & stability",
+    "program": "Athletic KB · 3 Conditioning · weeks 9-12",
+    "items": [
+     {
+      "slug": "kettlebell-halo",
+      "warm": 0,
+      "sets": 2,
+      "reps": 20,
+      "repsHi": 30,
+      "rpe": "",
+      "rest": 30,
+      "note": "Conditioning phase: lighter bells, more reps, short rest. Week 12 is a deload: half the sets, easy pace. First: 3-5 min jump rope or brisk walk, then hip circles and arm swings. Warm-up. Slow circles, switch direction each set."
+     },
+     {
+      "slug": "kettlebell-swing",
+      "warm": 0,
+      "sets": 5,
+      "reps": 20,
+      "repsHi": null,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": "5 rounds of 20 hard swings."
+     },
+     {
+      "slug": "kettlebell-push-press",
+      "warm": 0,
+      "sets": 4,
+      "reps": 8,
+      "repsHi": 10,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-sumo-deadlift",
+      "warm": 0,
+      "sets": 4,
+      "reps": 15,
+      "repsHi": null,
+      "rpe": "8",
+      "rest": 45,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-gorilla-row",
+      "warm": 0,
+      "sets": 3,
+      "reps": 12,
+      "repsHi": null,
+      "rpe": "8-9",
+      "rest": 45,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-hip-thrust",
+      "warm": 0,
+      "sets": 3,
+      "reps": 15,
+      "repsHi": 20,
+      "rpe": "9",
+      "rest": 30,
+      "note": ""
+     },
+     {
+      "slug": "kettlebell-windmill",
+      "warm": 0,
+      "sets": 2,
+      "reps": 5,
+      "repsHi": null,
+      "rpe": "7",
+      "rest": 30,
+      "note": "Per side."
+     },
+     {
+      "slug": "kettlebell-farmers-carry",
+      "warm": 0,
+      "sets": 2,
+      "reps": 60,
+      "repsHi": null,
+      "rpe": "",
+      "rest": 60,
+      "note": "Seconds. Finisher."
      }
     ]
    }
